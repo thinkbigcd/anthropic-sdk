@@ -27,3 +27,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def save_json(path, data):
+    """save data to json file"""
+    import json
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2)
