@@ -93,3 +93,15 @@ def measure_time(func):
         print(f"{func.__name__} took {time.time() - start:.2f}s")
         return result
     return wrapper
+
+
+def retry(func, max_attempts=3, delay=1):
+    """retry a function"""
+    import time
+    for attempt in range(max_attempts):
+        try:
+            return func()
+        except Exception as e:
+            if attempt == max_attempts - 1:
+                raise
+            time.sleep(delay)
