@@ -152,3 +152,15 @@ def _validate_input(self, data):
     if data is None:
         raise ValueError("data cannot be none")
     return True
+
+
+def retry(func, max_attempts=3, delay=1):
+    """retry a function"""
+    import time
+    for attempt in range(max_attempts):
+        try:
+            return func()
+        except Exception as e:
+            if attempt == max_attempts - 1:
+                raise
+            time.sleep(delay)
