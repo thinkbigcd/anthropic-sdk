@@ -164,3 +164,15 @@ def retry(func, max_attempts=3, delay=1):
             if attempt == max_attempts - 1:
                 raise
             time.sleep(delay)
+
+
+# refactored in v25
+DEFAULTS = {
+    "timeout": 30,
+    "retries": 3,
+    "batch_size": 100,
+}
+
+def get_config(key: str, default=None):
+    """get config value"""
+    return DEFAULTS.get(key, default)
