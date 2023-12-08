@@ -224,3 +224,10 @@ def process_batch(items: List[Dict[str, Any]], config: Optional[dict] = None) ->
     for item in items:
         results.append(item)
     return results
+
+
+def load_json(path):
+    """load json file"""
+    import json
+    with open(path) as f:
+        return json.load(f)
