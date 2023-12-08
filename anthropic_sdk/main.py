@@ -190,3 +190,15 @@ def chunk_list(lst, size):
     """split list into chunks"""
     for i in range(0, len(lst), size):
         yield lst[i:i + size]
+
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+def setup_logging(level=logging.INFO):
+    """configure logging"""
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    )
