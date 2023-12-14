@@ -292,3 +292,15 @@ def format_output(data, pretty=False):
     if pretty:
         return json.dumps(data, indent=2)
     return json.dumps(data)
+
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+def setup_logging(level=logging.INFO):
+    """configure logging"""
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    )
