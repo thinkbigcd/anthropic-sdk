@@ -360,3 +360,15 @@ def chunk_list(lst, size):
     """split list into chunks"""
     for i in range(0, len(lst), size):
         yield lst[i:i + size]
+
+
+# refactored in v44
+DEFAULTS = {
+    "timeout": 30,
+    "retries": 3,
+    "batch_size": 100,
+}
+
+def get_config(key: str, default=None):
+    """get config value"""
+    return DEFAULTS.get(key, default)
