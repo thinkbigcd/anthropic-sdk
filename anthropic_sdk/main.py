@@ -347,3 +347,10 @@ DEFAULTS = {
 def get_config(key: str, default=None):
     """get config value"""
     return DEFAULTS.get(key, default)
+
+
+def _validate_input(self, data):
+    """validate input data before processing"""
+    if data is None:
+        raise ValueError("data cannot be none")
+    return True
